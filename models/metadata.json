@@ -1,0 +1,221 @@
+{
+  "project": "SupplySense",
+  "trained_at_utc": "2026-12-21T18:41:14.845026+00:00",
+  "data_source": "synthetic_demo",
+  "is_demo": true,
+  "data_dir": "C:\\Users\\techp\\Desktop\\LRPROJECT\\data\\demo",
+  "missing_real_files": [
+    "olist_orders_dataset.csv",
+    "olist_order_items_dataset.csv",
+    "olist_products_dataset.csv",
+    "olist_sellers_dataset.csv",
+    "olist_customers_dataset.csv",
+    "olist_geolocation_dataset.csv"
+  ],
+  "test_size": 0.2,
+  "random_state": 42,
+  "preprocessing_stats": {
+    "raw_orders": 3500,
+    "raw_order_items": 4226,
+    "raw_products": 600,
+    "raw_sellers": 140,
+    "raw_customers": 3500,
+    "raw_geolocation_rows": 360,
+    "unique_zip_prefixes": 120,
+    "merged_item_rows": 4226,
+    "missing_distance_pct": 0.0,
+    "top_categories": [
+      "bed_bath_table",
+      "watches_gifts",
+      "electronics",
+      "garden_tools",
+      "fashion_bags_accessories",
+      "health_beauty",
+      "pet_shop",
+      "perfumery",
+      "baby",
+      "sports_leisure",
+      "telephony",
+      "computers_accessories",
+      "toys",
+      "furniture_decor",
+      "cool_stuff",
+      "housewares",
+      "auto",
+      "stationery"
+    ],
+    "outlier_report": {
+      "freight_value": {
+        "q1": 18.49,
+        "median": 23.61,
+        "q3": 30.78,
+        "lower_fence": 0.07,
+        "upper_fence": 49.21,
+        "outlier_count": 57,
+        "outlier_pct": 1.35
+      },
+      "price": {
+        "q1": 85.8,
+        "median": 120.99,
+        "q3": 174.67,
+        "lower_fence": -47.5,
+        "upper_fence": 307.97,
+        "outlier_count": 106,
+        "outlier_pct": 2.51
+      },
+      "product_weight_g": {
+        "q1": 482.0,
+        "median": 1008.85,
+        "q3": 1992.3,
+        "lower_fence": -1783.45,
+        "upper_fence": 4257.75,
+        "outlier_count": 158,
+        "outlier_pct": 3.74
+      },
+      "distance_km": {
+        "q1": 323.79,
+        "median": 540.43,
+        "q3": 1046.36,
+        "lower_fence": -760.07,
+        "upper_fence": 2130.23,
+        "outlier_count": 368,
+        "outlier_pct": 8.71
+      },
+      "actual_delivery_days": {
+        "q1": 7.8,
+        "median": 10.96,
+        "q3": 14.88,
+        "lower_fence": -2.83,
+        "upper_fence": 25.51,
+        "outlier_count": 52,
+        "outlier_pct": 1.27
+      }
+    }
+  },
+  "defaults": {
+    "price": 120.99,
+    "product_weight_g": 1008.8,
+    "product_length_cm": 29.5,
+    "product_height_cm": 14.2,
+    "product_width_cm": 22.3,
+    "distance_km": 540.4,
+    "order_item_count": 1,
+    "estimated_shipping_days": 19.0
+  },
+  "available_categories": [
+    "auto",
+    "baby",
+    "bed_bath_table",
+    "computers_accessories",
+    "cool_stuff",
+    "electronics",
+    "fashion_bags_accessories",
+    "furniture_decor",
+    "garden_tools",
+    "health_beauty",
+    "housewares",
+    "perfumery",
+    "pet_shop",
+    "sports_leisure",
+    "stationery",
+    "telephony",
+    "toys",
+    "watches_gifts"
+  ],
+  "available_seller_states": [
+    "BA",
+    "GO",
+    "MG",
+    "PA",
+    "PE",
+    "PR",
+    "RJ",
+    "RS",
+    "SC",
+    "SP"
+  ],
+  "available_customer_states": [
+    "BA",
+    "CE",
+    "DF",
+    "GO",
+    "MG",
+    "PA",
+    "PE",
+    "PR",
+    "RJ",
+    "RS",
+    "SC",
+    "SP"
+  ],
+  "example_zips": {
+    "seller": 1310,
+    "customer": 90343,
+    "count": 120
+  },
+  "models": {
+    "cost": {
+      "name": "Shipping Cost Prediction (LinearRegression)",
+      "target": "freight_value",
+      "unit": "BRL",
+      "n_train": 3380,
+      "n_test": 846,
+      "numeric_features": [
+        "price",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm",
+        "product_volume_cm3",
+        "distance_km",
+        "order_item_count",
+        "purchase_weekday",
+        "purchase_month"
+      ],
+      "categorical_features": [
+        "product_category_name",
+        "seller_state",
+        "customer_state"
+      ],
+      "metrics": {
+        "mae": 2.869,
+        "mse": 12.9019,
+        "rmse": 3.5919,
+        "r2": 0.8473
+      },
+      "intercept": 25.7089
+    },
+    "delivery": {
+      "name": "Delivery Duration Prediction (LinearRegression)",
+      "target": "actual_delivery_days",
+      "unit": "days",
+      "n_train": 2711,
+      "n_test": 678,
+      "numeric_features": [
+        "distance_km",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm",
+        "product_volume_cm3",
+        "price",
+        "order_item_count",
+        "purchase_weekday",
+        "purchase_month",
+        "estimated_shipping_days"
+      ],
+      "categorical_features": [
+        "product_category_name",
+        "seller_state",
+        "customer_state"
+      ],
+      "metrics": {
+        "mae": 2.2903,
+        "mse": 8.2641,
+        "rmse": 2.8747,
+        "r2": 0.7082
+      },
+      "intercept": 12.1399
+    }
+  }
+}
